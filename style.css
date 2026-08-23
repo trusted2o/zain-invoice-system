@@ -1,0 +1,199 @@
+:root {
+  --ink: #111;
+  --summary-gray: #d2d2d2;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #eef1f4;
+  color: var(--ink);
+  font-family: Arial, Tahoma, "Segoe UI", sans-serif;
+}
+
+.controls {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.control-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.10);
+}
+
+.control-card h1 { margin: 0 0 8px; }
+.control-card p { margin: 6px 0 16px; color: #4b5563; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { font-weight: 700; font-size: 14px; }
+input {
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.calc-preview { display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 0 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary { background: #64748b; }
+button.stamp-btn { background: #991b1b; }
+button.stamp-btn.active { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,.18); }
+.stamp-status { font-size: 13px; margin-top: 12px !important; }
+.print-note { font-size: 12px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #111827 !important; }
+
+.invoice-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 20px auto 40px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0,0,0,.16);
+}
+
+.template-image {
+  position: absolute;
+  inset: 0;
+  width: 210mm;
+  height: 297mm;
+  display: block;
+  object-fit: fill;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay-text,
+.blank-patch,
+.non-refundable-stamp {
+  position: absolute;
+  z-index: 3;
+}
+
+.overlay-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 1;
+}
+
+/* Cover ONLY the two 0 values beside Customer VAT No.; everything else stays untouched. */
+.vat-zero {
+  background: #fff;
+  top: 85.1mm;
+  height: 4.7mm;
+}
+.vat-zero-left { left: 93.55mm; width: 5.15mm; }
+.vat-zero-right { left: 124.25mm; width: 5.05mm; }
+
+/* Invoice number/date/time: same source positions and typography. */
+.meta-value {
+  background: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 9.96pt;
+  font-weight: 700;
+}
+.invoice-no   { left: 28.93mm; top: 35.98mm; width: 11.29mm; height: 5.29mm; }
+.invoice-date { left: 19.76mm; top: 45.86mm; width: 20.46mm; height: 5.29mm; }
+.invoice-time { left: 20.81mm; top: 56.27mm; width: 20.11mm; height: 5.47mm; }
+
+/* Item row. White overlays are inset so the original table borders remain exactly visible. */
+.line-cell {
+  background: #fff;
+  top: 108.55mm;
+  height: 7.15mm;
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+}
+.line-name  { left: 31.65mm; width: 49.05mm; font-size: 9.96pt; }
+.line-price { left: 116.40mm; width: 20.20mm; font-size: 8.04pt; }
+.line-tax   { left: 137.32mm; width: 18.25mm; font-size: 8.04pt; }
+.line-total { left: 156.30mm; width: 20.92mm; font-size: 8.04pt; }
+.line-final { left: 177.90mm; width: 23.28mm; font-size: 9.96pt; }
+
+/* Gray summary boxes copied from the source PDF (#d2d2d2). */
+.summary-value {
+  left: 157.55mm;
+  width: 42.15mm;
+  height: 4.05mm;
+  background: var(--summary-gray);
+  font-family: Arial, sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.sum-before { top: 120.74mm; }
+.sum-vat    { top: 133.44mm; }
+.sum-final  { top: 139.79mm; }
+.sum-cash   { top: 148.26mm; }
+.sum-paid   { top: 154.61mm; }
+
+.amount-words {
+  left: 71.40mm;
+  top: 138.13mm;
+  width: 49.45mm;
+  height: 6.20mm;
+  background: #fff;
+  justify-content: center;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 9.2pt;
+  font-weight: 400;
+}
+
+/* Exact large stamp placement from the user's SHERAZ ASLAM PDF (2). */
+.non-refundable-stamp {
+  display: none;
+  left: 70.235mm;
+  top: 171.482mm;
+  width: 65.969mm;
+  height: 37.814mm;
+  object-fit: fill;
+  z-index: 5;
+}
+.non-refundable-stamp.visible { display: block; }
+
+@media (max-width: 900px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .invoice-page { transform-origin: top center; }
+}
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+  }
+  .no-print { display: none !important; }
+  .invoice-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: avoid;
+    break-after: avoid-page;
+  }
+}

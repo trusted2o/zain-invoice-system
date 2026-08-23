@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Invoice Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="controls no-print">
+    <div class="control-card">
+      <h1>Invoice Generator</h1>
+      <p>This version keeps the supplied invoice template unchanged. Enter the customer name and VAT-inclusive final price.</p>
+
+      <div class="form-grid">
+        <label>
+          Customer Name
+          <input id="customerInput" type="text" value="SHERAZ ASLAM" autocomplete="off" />
+        </label>
+        <label>
+          Final Price (SAR - VAT included)
+          <input id="finalPriceInput" type="number" min="0" step="0.01" value="1800" />
+        </label>
+      </div>
+
+      <div class="calc-preview">
+        <span>Before VAT: <b id="controlBeforeVat">1,565.22</b> SAR</span>
+        <span>VAT 15%: <b id="controlVat">234.78</b> SAR</span>
+        <span>Total: <b id="controlTotal">1,800.00</b> SAR</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="nonRefundableBtn" class="stamp-btn">Non Refundable</button>
+        <button type="button" id="printBtn">Print / Save as PDF</button>
+        <button type="button" id="newBtn" class="secondary">New Invoice</button>
+      </div>
+
+      <p class="stamp-status">Stamp: <b id="stampStatus">OFF</b></p>
+      <p class="print-note"><b>Print settings:</b> A4, Margins None, Scale 100%, Headers/footers OFF. The printed page uses the original supplied invoice as the visual template.</p>
+    </div>
+  </section>
+
+  <main class="invoice-page" id="invoice">
+    <img class="template-image" src="template.png" alt="Invoice template" />
+
+    <!-- Keep Customer VAT No. blank: cover only the two original zero values. -->
+    <span class="blank-patch vat-zero vat-zero-left" aria-hidden="true"></span>
+    <span class="blank-patch vat-zero vat-zero-right" aria-hidden="true"></span>
+
+    <!-- Dynamic invoice metadata, drawn over the original values without changing the template. -->
+    <div id="invoiceNo" class="overlay-text meta-value invoice-no">293</div>
+    <div id="invoiceDate" class="overlay-text meta-value invoice-date">2026/08/22</div>
+    <div id="invoiceTime" class="overlay-text meta-value invoice-time">PM 09:33</div>
+
+    <!-- The original Customer Name box remains “عميل عام”; input name goes in Description, same as source PDF. -->
+    <div id="descriptionName" class="overlay-text line-cell line-name">SHERAZ ASLAM</div>
+    <div id="lineBeforeVat" class="overlay-text line-cell line-price">1,565.22</div>
+    <div id="lineVat" class="overlay-text line-cell line-tax">234.78</div>
+    <div id="lineTotal" class="overlay-text line-cell line-total">1,565.22</div>
+    <div id="lineFinal" class="overlay-text line-cell line-final">1,800.00</div>
+
+    <!-- Summary values -->
+    <div id="sumBeforeVat" class="overlay-text summary-value sum-before">1565.22</div>
+    <div id="sumVat" class="overlay-text summary-value sum-vat">234.78</div>
+    <div id="sumFinal" class="overlay-text summary-value sum-final">1800</div>
+    <div id="cashFinal" class="overlay-text summary-value sum-cash">1800</div>
+    <div id="paidFinal" class="overlay-text summary-value sum-paid">1800</div>
+    <div id="amountWords" class="overlay-text amount-words" dir="rtl">الف وثمانمائة ريال فقط لا غير</div>
+
+    <!-- User-supplied NOT REFUNDABLE stamp; hidden until button is clicked. -->
+    <img id="nonRefundableStamp" class="non-refundable-stamp" src="non-refundable-stamp.jpg" alt="NOT REFUNDABLE" />
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
